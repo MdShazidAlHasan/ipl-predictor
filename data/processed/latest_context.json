@@ -1,0 +1,204 @@
+{
+  "last_date": "2026-05-31",
+  "last_season": 2026,
+  "era_par": 197.283,
+  "team_elo": {
+    "Chennai Super Kings": 1460.58,
+    "Deccan Chargers": 1498.97,
+    "Delhi Capitals": 1502.3,
+    "Gujarat Lions": 1497.18,
+    "Gujarat Titans": 1538.9,
+    "Kochi Tuskers Kerala": 1499.68,
+    "Kolkata Knight Riders": 1492.01,
+    "Lucknow Super Giants": 1438.49,
+    "Mumbai Indians": 1463.83,
+    "Pune Warriors": 1497.56,
+    "Punjab Kings": 1500.36,
+    "Rajasthan Royals": 1491.22,
+    "Rising Pune Supergiant": 1501.6,
+    "Royal Challengers Bengaluru": 1593.78,
+    "Sunrisers Hyderabad": 1523.54
+  },
+  "venue_stats": {
+    "Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam": {
+      "matches": 15,
+      "par_offset": 1.027,
+      "chase_win_rate": 0.52
+    },
+    "Arun Jaitley Stadium, Delhi": {
+      "matches": 98,
+      "par_offset": 3.276,
+      "chase_win_rate": 0.5278
+    },
+    "Barabati Stadium, Cuttack": {
+      "matches": 7,
+      "par_offset": 4.451,
+      "chase_win_rate": 0.4706
+    },
+    "Barsapara Cricket Stadium, Guwahati": {
+      "matches": 7,
+      "par_offset": -6.148,
+      "chase_win_rate": 0.5294
+    },
+    "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow": {
+      "matches": 26,
+      "par_offset": -7.633,
+      "chase_win_rate": 0.5833
+    },
+    "Brabourne Stadium, Mumbai": {
+      "matches": 27,
+      "par_offset": 11.549,
+      "chase_win_rate": 0.4865
+    },
+    "Buffalo Park, East London": {
+      "matches": 3,
+      "par_offset": -2.437,
+      "chase_win_rate": 0.4615
+    },
+    "Diamond Oval, Kimberley": {
+      "matches": 3,
+      "par_offset": 0.178,
+      "chase_win_rate": 0.5385
+    },
+    "Dr DY Patil Sports Academy, Navi Mumbai": {
+      "matches": 37,
+      "par_offset": -2.753,
+      "chase_win_rate": 0.5319
+    },
+    "Dubai International Cricket Stadium": {
+      "matches": 43,
+      "par_offset": -2.7,
+      "chase_win_rate": 0.5094
+    },
+    "Eden Gardens, Kolkata": {
+      "matches": 98,
+      "par_offset": 2.258,
+      "chase_win_rate": 0.5556
+    },
+    "Green Park, Kanpur": {
+      "matches": 4,
+      "par_offset": -1.696,
+      "chase_win_rate": 0.6429
+    },
+    "Himachal Pradesh Cricket Association Stadium, Dharamsala": {
+      "matches": 18,
+      "par_offset": 13.715,
+      "chase_win_rate": 0.4286
+    },
+    "Holkar Cricket Stadium, Indore": {
+      "matches": 9,
+      "par_offset": -2.304,
+      "chase_win_rate": 0.6842
+    },
+    "JSCA International Stadium Complex, Ranchi": {
+      "matches": 6,
+      "par_offset": -4.365,
+      "chase_win_rate": 0.625
+    },
+    "Kingsmead, Durban": {
+      "matches": 14,
+      "par_offset": -4.493,
+      "chase_win_rate": 0.4583
+    },
+    "M Chinnaswamy Stadium, Bengaluru": {
+      "matches": 93,
+      "par_offset": 9.487,
+      "chase_win_rate": 0.5437
+    },
+    "MA Chidambaram Stadium, Chennai": {
+      "matches": 96,
+      "par_offset": -4.237,
+      "chase_win_rate": 0.4717
+    },
+    "Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh": {
+      "matches": 17,
+      "par_offset": -2.499,
+      "chase_win_rate": 0.5185
+    },
+    "Maharashtra Cricket Association Stadium, Pune": {
+      "matches": 51,
+      "par_offset": -0.942,
+      "chase_win_rate": 0.459
+    },
+    "Mangaung Oval, Bloemfontein": {
+      "matches": 2,
+      "par_offset": -3.431,
+      "chase_win_rate": 0.5
+    },
+    "Narendra Modi Stadium, Ahmedabad": {
+      "matches": 51,
+      "par_offset": 1.11,
+      "chase_win_rate": 0.4918
+    },
+    "Nehru Stadium, Kochi": {
+      "matches": 4,
+      "par_offset": -1.889,
+      "chase_win_rate": 0.4286
+    },
+    "Newlands, Cape Town": {
+      "matches": 5,
+      "par_offset": -6.006,
+      "chase_win_rate": 0.4
+    },
+    "Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh": {
+      "matches": 59,
+      "par_offset": 3.153,
+      "chase_win_rate": 0.5652
+    },
+    "Rajiv Gandhi International Stadium, Uppal": {
+      "matches": 86,
+      "par_offset": -0.718,
+      "chase_win_rate": 0.5312
+    },
+    "Saurashtra Cricket Association Stadium, Rajkot": {
+      "matches": 9,
+      "par_offset": 2.13,
+      "chase_win_rate": 0.5789
+    },
+    "Sawai Mansingh Stadium, Jaipur": {
+      "matches": 67,
+      "par_offset": -0.672,
+      "chase_win_rate": 0.6364
+    },
+    "Shaheed Veer Narayan Singh International Stadium, Raipur": {
+      "matches": 8,
+      "par_offset": -7.496,
+      "chase_win_rate": 0.6111
+    },
+    "Sharjah Cricket Stadium": {
+      "matches": 28,
+      "par_offset": -4.38,
+      "chase_win_rate": 0.6053
+    },
+    "Sheikh Zayed Stadium, Abu Dhabi": {
+      "matches": 35,
+      "par_offset": -6.001,
+      "chase_win_rate": 0.5778
+    },
+    "St George's Park, Port Elizabeth": {
+      "matches": 7,
+      "par_offset": -0.08,
+      "chase_win_rate": 0.5294
+    },
+    "SuperSport Park, Centurion": {
+      "matches": 11,
+      "par_offset": -2.569,
+      "chase_win_rate": 0.619
+    },
+    "Vidarbha Cricket Association Stadium, Jamtha, Nagpur": {
+      "matches": 3,
+      "par_offset": -3.091,
+      "chase_win_rate": 0.4615
+    },
+    "Wanderers Stadium, Johannesburg": {
+      "matches": 8,
+      "par_offset": -5.279,
+      "chase_win_rate": 0.5556
+    },
+    "Wankhede Stadium, Mumbai": {
+      "matches": 130,
+      "par_offset": 3.929,
+      "chase_win_rate": 0.5429
+    }
+  }
+}
