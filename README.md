@@ -11,12 +11,12 @@ Given any mid-match state—for example, *50 legal balls bowled, 85/2 at Eden Ga
 - **Dataset:** 1,243 raw Cricsheet JSON (v1.3.0) IPL matches → **1,185 clean matches** (**285,001 delivery snapshots**, 274,303 legal balls) after filtering no-results, Super Over ties, D/L, and rain-shortened games.
 - **Zero-Leakage History:** Team Elo ratings, rolling 60-match era par scores (`era_par`), and shrinkage-smoothed venue scoring/chase biases are computed strictly from matches played *before* each match date.
 - **Era-Invariant Hybrid Model (`DualInningsWinModel`):**
-  - **Innings 1:** Log-odds (`logit`) blend of **70% L2-Regularized Logistic Regression** + **30% Regularized Era-Invariant `HistGradientBoostingClassifier`**
-  - **Innings 2:** Log-odds blend of **90% L2-Regularized Logistic Regression** + **10% Regularized Era-Invariant `HistGradientBoostingClassifier`**
-- **Unseen Test Performance (2025–2026, 138 matches / 33,167 rows):**
+  - **Innings 1:** Log-odds (`logit`) blend of **25% L2-Regularized Logistic Regression** + **75% Match-Balanced Monotonic `HistGradientBoostingClassifier`**
+  - **Innings 2:** Log-odds blend of **50% L2-Regularized Logistic Regression** + **50% Match-Balanced Monotonic `HistGradientBoostingClassifier`**
+  - Deployed model (`models/win_predictor.joblib`) is refitted on **all 1,185 matches (2008–2026)** after validating on a **per-season 70/15/15 match split** (`0.5283` Log-Loss vs `0.5391` LogReg-only, `0.0287` calibration ECE; `0.4984` Log-Loss / `0.8212` AUC on 2023–2026 Impact Player matches).
+- **Time-Forward Test Performance (trained 2008–2023, tested on unseen 2025–2026):**
   - **Combined Log-Loss:** `0.5169` (vs `0.5191` baseline, `0.6952` prior-only)
   - **Brier Score:** `0.1754` | **ROC-AUC:** `0.8159` | **Calibration ECE:** `0.0282`
-  - **Innings 1 Log-Loss:** `0.6396` (AUC `0.7175`) | **Innings 2 Log-Loss:** `0.3839` (AUC `0.9195`)
 
 For a full technical breakdown of all 6 steps and why each algorithm was chosen, see [docs/IPL_Win_Predictor_Guide.pdf](docs/IPL_Win_Predictor_Guide.pdf).
 
@@ -27,7 +27,9 @@ For a full technical breakdown of all 6 steps and why each algorithm was chosen,
 ```text
 ipl-predictor/
 ├── docs/
-│   └── IPL_Win_Predictor_Guide.pdf   # 7-page technical walkthrough & benchmark report
+│   ├── IPL_Win_Predictor_Guide.pdf          # Technical walkthrough & benchmark report
+│   ├── IPL_Win_Predictor_Presentation.pdf   # 11-slide widescreen presentation (PDF)
+│   └── IPL_Win_Predictor_Presentation.pptx  # 11-slide editable PowerPoint deck
 ├── data/
 │   └── processed/
 │       └── latest_context.json       # Post-2026 Elo, era_par, and venue priors for inference
@@ -43,7 +45,8 @@ ipl-predictor/
 │   ├── evaluation.py                 # Time-split, recency weights, Log-Loss/Brier/AUC/ECE
 │   ├── model_utils.py                # DualInningsWinModel & LogitBlendClassifier
 │   ├── train_baseline.py             # Step 4 baseline training & recency sweep
-│   ├── train_model.py                # Step 5 rolling-CV ensemble training & sanity checks
+│   ├── train_model.py                # Step 5 time-forward rolling-CV ensemble benchmark
+│   ├── train_production.py           # Per-season 70/15/15 monotonic hybrid + 100% 2008-2026 refit
 │   ├── predict.py                    # Step 6 reusable predictor & CLI
 │   └── api.py                        # Step 6 FastAPI backend
 ├── frontend/                         # Step 6 Next.js 16 + Tailwind CSS v4 web UI
@@ -152,6 +155,7 @@ Raw Cricsheet JSON files and large intermediate `.parquet` files are excluded fr
    python -m src.build_dataset    # Step 2: JSON -> data/processed/ball_by_ball.parquet
    python -m src.features         # Step 3: -> data/processed/features.parquet & latest_context.json
    python -m src.train_baseline   # Step 4: -> models/baseline_logreg.joblib
-   python -m src.train_model      # Step 5: -> models/win_predictor.joblib
+   python -m src.train_model      # Step 5: -> time-forward benchmark model
+   python -m src.train_production # Production: -> per-season monotonic hybrid + 100% refit -> models/win_predictor.joblib
    ```
 3. Explore or audit the raw data interactively in `notebooks/01_eda.ipynb`.

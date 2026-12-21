@@ -22,6 +22,11 @@ interface MetadataResponse {
   last_date: string;
   team_elo: Record<string, number>;
   venues: VenueItem[];
+  model?: {
+    model_type?: string;
+    trained_on?: string;
+    matches?: number;
+  };
 }
 
 interface SensitivityRunsPoint {
@@ -256,7 +261,12 @@ export default function WinPredictorClient() {
                 {meta.era_par.toFixed(1)}
               </span>
             </div>
-            <div className="text-slate-500">Context data through {meta.last_date}</div>
+            <div className="text-slate-500">
+              {meta.model?.matches
+                ? `${meta.model.matches.toLocaleString()} matches (2008–2026) · `
+                : ""}
+              through {meta.last_date}
+            </div>
           </div>
         )}
       </header>

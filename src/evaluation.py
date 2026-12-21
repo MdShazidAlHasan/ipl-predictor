@@ -22,6 +22,55 @@ def split_by_season(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.Da
     return train, val, test
 
 
+def split_per_season(
+    df: pd.DataFrame,
+    val_frac: float = 0.15,
+    test_frac: float = 0.15,
+    mode: str = "chronological",
+    seed: int = 42,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Split matches within EVERY season into Train / Val / Test (grouped by match_id).
+
+    - `mode='chronological'`: first ~(1 - val_frac - test_frac) of matches in each season -> Train,
+      next `val_frac` -> Val, final `test_frac` -> Test. Preserves temporal order inside every season.
+    - `mode='random'`: randomly samples matches per season with `seed`.
+    """
+    match_meta = (
+        df[["match_id", "season", "date"]]
+        .drop_duplicates("match_id")
+        .sort_values(["season", "date", "match_id"])
+        .reset_index(drop=True)
+    )
+    rng = np.random.default_rng(seed)
+    tr_ids, va_ids, te_ids = [], [], []
+
+    for _, grp in match_meta.groupby("season", sort=True):
+        mids = grp["match_id"].to_numpy()
+        if mode == "random":
+            mids = rng.permutation(mids)
+        elif mode != "chronological":
+            raise ValueError(f"Unknown mode: {mode}")
+
+        n = len(mids)
+        n_test = max(1, int(round(n * test_frac)))
+        n_val = max(1, int(round(n * val_frac)))
+        n_train = n - n_val - n_test
+
+        tr_ids.extend(mids[:n_train])
+        va_ids.extend(mids[n_train : n_train + n_val])
+        te_ids.extend(mids[n_train + n_val :])
+
+    tr_set, va_set, te_set = set(tr_ids), set(va_ids), set(te_ids)
+    assert tr_set.isdisjoint(va_set) and tr_set.isdisjoint(te_set) and va_set.isdisjoint(te_set), (
+        "Match ID overlap detected across per-season splits!"
+    )
+
+    train = df[df["match_id"].isin(tr_set)].reset_index(drop=True)
+    val = df[df["match_id"].isin(va_set)].reset_index(drop=True)
+    test = df[df["match_id"].isin(te_set)].reset_index(drop=True)
+    return train, val, test
+
+
 def compute_recency_weights(seasons: pd.Series | np.ndarray, half_life_years: float | None) -> np.ndarray:
     """Compute exponential recency weights normalized to mean 1.0.
 

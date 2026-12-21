@@ -87,7 +87,7 @@ def health() -> dict:
 
 @app.get("/api/metadata")
 def metadata() -> dict:
-    _, context = load_predictor()
+    model, context = load_predictor()
     all_teams = sorted(context["team_elo"].keys())
     inactive_teams = [t for t in all_teams if t not in ACTIVE_TEAMS]
 
@@ -106,6 +106,7 @@ def metadata() -> dict:
         "last_date": context["last_date"],
         "team_elo": context["team_elo"],
         "venues": venues_sorted,
+        "model": model.metadata,
     }
 
 
